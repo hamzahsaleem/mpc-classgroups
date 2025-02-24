@@ -1,0 +1,29 @@
+[package]
+name = "supra-mpc"
+version = "0.1.0"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+rand = "0.8.5"
+crypto12381 = {package = "crypto", path= "crypto"}
+bicycl = {package = "bicycl", path = "supra-bicycl"}
+miracl_core_bls12381 = "4.1.2"
+serde = { version = "1.0.197", features = ["derive"] }
+num = "0.4.1"
+hex = "0.4.3"
+num-bigint = "0.4.0"
+num-traits = "0.2.14"
+criterion = "0.5.1"
+proptest = "1.0.0"
+rayon = "1.10.0"
+tfhe = { version = "*", features = ["boolean", "shortint", "integer", "aarch64-unix"] }
+
+[[bench]]
+name = "benchmark_mpc"
+harness = false
+
+[[bench]]
+name = "benchmark_zama"
+harness = false
